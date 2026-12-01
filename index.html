@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#120b24">
+<title>Hitparáda – hádaj rok</title>
+<style>
+:root{--bg:#120b24;--card:#1e1438;--ac:#ff3d81;--ac2:#ffb703;--tx:#f4f0ff;--mut:#9a8fbd}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:radial-gradient(120% 80% at 50% 0%,#2a1457 0%,var(--bg) 60%);color:var(--tx);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+body{display:flex;flex-direction:column;padding:env(safe-area-inset-top) 18px env(safe-area-inset-bottom)}
+h1{font-size:1.1rem;letter-spacing:.2em;text-transform:uppercase;text-align:center;margin:18px 0 4px;color:var(--ac2)}
+.sub{text-align:center;color:var(--mut);font-size:.85rem;margin-bottom:8px}
+main{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;min-height:0}
+.panel{display:none;width:100%;max-width:420px;flex-direction:column;align-items:center;gap:16px}
+.panel.on{display:flex}
+button{font:inherit;border:0;border-radius:16px;padding:18px 22px;width:100%;font-weight:700;font-size:1.1rem;color:#fff;background:var(--ac);cursor:pointer;box-shadow:0 6px 20px #ff3d8155}
+button.sec{background:#33265a;box-shadow:none}
+button.gold{background:var(--ac2);color:#2a1457;box-shadow:0 6px 20px #ffb70344}
+button:active{transform:scale(.98)}
+button:disabled{opacity:.5}
+input,select{width:100%;padding:14px;border-radius:12px;border:1px solid #3d2d6b;background:#1a1130;color:var(--tx);font:inherit}
+label{font-size:.85rem;color:var(--mut);width:100%}
+.card{background:var(--card);border-radius:20px;padding:18px;width:100%}
+.card p{margin:.4em 0;font-size:.9rem;color:var(--mut);line-height:1.45}
+code{background:#120b24;padding:2px 6px;border-radius:6px;word-break:break-all;color:var(--ac2)}
+.disc{width:min(62vw,260px);aspect-ratio:1;border-radius:50%;background:repeating-radial-gradient(circle,#0b0716 0 3px,#150e2a 3px 6px);position:relative;display:grid;place-items:center;box-shadow:0 0 60px #ff3d8140}
+.disc::after{content:"?";width:34%;aspect-ratio:1;border-radius:50%;background:linear-gradient(135deg,var(--ac),var(--ac2));display:grid;place-items:center;font-size:2.4rem;font-weight:800;color:#2a1457}
+.disc.spin{animation:sp 3s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.reveal{text-align:center;min-height:120px}
+.reveal .year{font-size:3.6rem;font-weight:900;color:var(--ac2);line-height:1}
+.reveal .t{font-size:1.35rem;font-weight:700;margin-top:6px}
+.reveal .a{color:var(--mut);margin-top:2px}
+.msg{min-height:1.3em;text-align:center;color:#ff9db8;font-size:.9rem}
+.row{display:flex;gap:10px;width:100%}
+.counter{color:var(--mut);font-size:.8rem;text-align:center;margin:6px 0 12px}
+a{color:var(--ac2)}
+.link{background:none;box-shadow:none;color:var(--mut);font-weight:500;font-size:.85rem;padding:6px;text-decoration:underline}
+</style>
+</head>
+<body>
+<h1>Hitparáda</h1>
+<div class="sub">Uhádni rok vydania skladby</div>
+
+<main>
+  <!-- ÚVOD / NASTAVENIE -->
+  <section class="panel on" id="pSetup">
+    <label>Rozsah rokov
+      <select id="era">
+        <option value="1930-2100">1930 – súčasnosť</option>
+        <option value="1930-1969">1930 – 1969</option>
+        <option value="1970-1989">1970 – 1989</option>
+        <option value="1990-2009">1990 – 2009</option>
+        <option value="2010-2100">2010 – súčasnosť</option>
+      </select>
+    </label>
+    <label>Prehrávanie
+      <select id="mode">
+        <option value="spotify">Spotify (celá skladba, Premium)</option>
+        <option value="preview">Rýchly režim (30 s ukážky, bez prihlásenia)</option>
+      </select>
+    </label>
+    <div class="card" id="spCfg">
+      <label>Spotify Client ID
+        <input id="cid" placeholder="vložte Client ID z developer.spotify.com" autocomplete="off" autocapitalize="off" spellcheck="false">
+      </label>
+      <p>Redirect URI pridajte do Spotify aplikácie presne v tvare:<br><code id="ruri"></code></p>
+      <p id="spStatus"></p>
+    </div>
+    <button id="bStart">Spustiť hru</button>
+    <button class="link" id="bLogout" style="display:none">Odhlásiť zo Spotify</button>
+    <div class="msg" id="msgSetup"></div>
+  </section>
+
+  <!-- HRA -->
+  <section class="panel" id="pGame">
+    <div class="disc" id="disc"></div>
+    <div class="reveal" id="reveal"></div>
+    <div class="msg" id="msg"></div>
+    <div class="row">
+      <button class="sec" id="bPause" style="flex:1">⏯ Pauza</button>
+      <button class="sec" id="bReplay" style="flex:1">↺ Od začiatku</button>
+    </div>
+    <button class="gold" id="bShow">Zobraziť odpoveď</button>
+    <button id="bNext" style="display:none">Ďalšia skladba ▶</button>
+    <button class="link" id="bBack">← Nastavenia</button>
+    <div class="counter" id="counter"></div>
+  </section>
+</main>
+
+<script>
+/* ===== Zoznam skladieb: interpret|názov|rok vydania =====
+   Všetko ide o veľké hity (desiatky miliónov videní na YouTube).
+   Chcete pridať ďalšie? Doplňte riadok v rovnakom tvare. */
+const RAW = `
+Judy Garland|Over the Rainbow|1939
+Vera Lynn|We'll Meet Again|1939
+Bing Crosby|White Christmas|1942
+Édith Piaf|La Vie en Rose|1947
+Nat King Cole|Unforgettable|1951
+Dean Martin|That's Amore|1953
+Bill Haley & His Comets|Rock Around the Clock|1954
+Johnny Cash|Folsom Prison Blues|1955
+Elvis Presley|Hound Dog|1956
+Doris Day|Que Sera, Sera|1956
+Jerry Lee Lewis|Great Balls of Fire|1957
+Chuck Berry|Johnny B. Goode|1958
+Ritchie Valens|La Bamba|1958
+Bobby Darin|Mack the Knife|1959
+Chubby Checker|The Twist|1960
+Roy Orbison|Only the Lonely|1960
+Édith Piaf|Non, je ne regrette rien|1960
+Elvis Presley|Can't Help Falling in Love|1961
+Ben E. King|Stand by Me|1961
+The Beatles|Love Me Do|1962
+The Beatles|She Loves You|1963
+The Beatles|Can't Buy Me Love|1964
+Roy Orbison|Oh, Pretty Woman|1964
+Frank Sinatra|Fly Me to the Moon|1964
+The Animals|The House of the Rising Sun|1964
+The Kinks|You Really Got Me|1964
+The Rolling Stones|(I Can't Get No) Satisfaction|1965
+Bob Dylan|Like a Rolling Stone|1965
+The Beach Boys|California Girls|1965
+The Beatles|Yesterday|1965
+The Beach Boys|Good Vibrations|1966
+Aretha Franklin|Respect|1967
+The Doors|Light My Fire|1967
+Louis Armstrong|What a Wonderful World|1967
+Jimi Hendrix|Purple Haze|1967
+The Beatles|Hey Jude|1968
+Otis Redding|(Sittin' On) The Dock of the Bay|1968
+Simon & Garfunkel|Mrs. Robinson|1968
+Frank Sinatra|My Way|1969
+The Beatles|Come Together|1969
+Creedence Clearwater Revival|Fortunate Son|1969
+Led Zeppelin|Whole Lotta Love|1969
+Elvis Presley|Suspicious Minds|1969
+Simon & Garfunkel|Bridge over Troubled Water|1970
+John Lennon|Imagine|1971
+Led Zeppelin|Stairway to Heaven|1971
+Bill Withers|Ain't No Sunshine|1971
+Deep Purple|Smoke on the Water|1972
+Bill Withers|Lean on Me|1972
+Elton John|Rocket Man|1972
+Pink Floyd|Money|1973
+Lou Reed|Walk on the Wild Side|1972
+Wings|Live and Let Die|1973
+ABBA|Waterloo|1974
+Bachman-Turner Overdrive|Takin' Care of Business|1973
+Queen|Bohemian Rhapsody|1975
+Pink Floyd|Wish You Were Here|1975
+ABBA|S.O.S.|1975
+Eagles|Hotel California|1976
+ABBA|Dancing Queen|1976
+Boney M.|Daddy Cool|1976
+Fleetwood Mac|Go Your Own Way|1977
+Bee Gees|Stayin' Alive|1977
+Boney M.|Rasputin|1978
+Chic|Le Freak|1978
+Gloria Gaynor|I Will Survive|1978
+Pink Floyd|Another Brick in the Wall|1979
+Michael Jackson|Don't Stop 'Til You Get Enough|1979
+AC/DC|Highway to Hell|1979
+Queen|Another One Bites the Dust|1980
+AC/DC|Back in Black|1980
+Michael Jackson|Rock with You|1979
+Queen & David Bowie|Under Pressure|1981
+Journey|Don't Stop Believin'|1981
+Soft Cell|Tainted Love|1981
+Toto|Africa|1982
+Survivor|Eye of the Tiger|1982
+Michael Jackson|Billie Jean|1983
+Eurythmics|Sweet Dreams (Are Made of This)|1983
+The Police|Every Breath You Take|1983
+Cyndi Lauper|Girls Just Want to Have Fun|1983
+Wham!|Last Christmas|1984
+Prince|When Doves Cry|1984
+Van Halen|Jump|1984
+Madonna|Like a Virgin|1984
+a-ha|Take On Me|1985
+Dire Straits|Money for Nothing|1985
+Tears for Fears|Everybody Wants to Rule the World|1985
+Whitney Houston|How Will I Know|1985
+Falco|Rock Me Amadeus|1985
+Europe|The Final Countdown|1986
+Bon Jovi|Livin' on a Prayer|1986
+Rick Astley|Never Gonna Give You Up|1987
+Guns N' Roses|Sweet Child o' Mine|1987
+U2|With or Without You|1987
+Whitney Houston|I Wanna Dance with Somebody|1987
+Michael Jackson|Bad|1987
+Bobby McFerrin|Don't Worry, Be Happy|1988
+Roxette|The Look|1988
+Madonna|Like a Prayer|1989
+Roxette|Listen to Your Heart|1988
+Guns N' Roses|Patience|1988
+Sinéad O'Connor|Nothing Compares 2 U|1990
+Depeche Mode|Enjoy the Silence|1990
+Nirvana|Smells Like Teen Spirit|1991
+Metallica|Enter Sandman|1991
+R.E.M.|Losing My Religion|1991
+Bryan Adams|(Everything I Do) I Do It for You|1991
+Whitney Houston|I Will Always Love You|1992
+Red Hot Chili Peppers|Under the Bridge|1992
+Guns N' Roses|November Rain|1992
+Radiohead|Creep|1992
+Haddaway|What Is Love|1993
+Mariah Carey|All I Want for Christmas Is You|1994
+Green Day|Basket Case|1994
+Oasis|Wonderwall|1995
+Coolio|Gangsta's Paradise|1995
+TLC|Waterfalls|1995
+Spice Girls|Wannabe|1996
+Fugees|Killing Me Softly with His Song|1996
+2Pac|California Love|1995
+Daft Punk|Around the World|1997
+The Verve|Bitter Sweet Symphony|1997
+Aqua|Barbie Girl|1997
+Céline Dion|My Heart Will Go On|1997
+Britney Spears|...Baby One More Time|1998
+Eiffel 65|Blue (Da Ba Dee)|1998
+Santana|Smooth|1999
+Ricky Martin|Livin' la Vida Loca|1999
+Lou Bega|Mambo No. 5|1999
+Backstreet Boys|I Want It That Way|1999
+Eminem|The Real Slim Shady|2000
+Coldplay|Yellow|2000
+Daft Punk|One More Time|2000
+Outkast|Ms. Jackson|2000
+Linkin Park|In the End|2001
+Shakira|Whenever, Wherever|2001
+Eminem|Lose Yourself|2002
+Avril Lavigne|Complicated|2002
+Beyoncé|Crazy in Love|2003
+50 Cent|In da Club|2003
+Evanescence|Bring Me to Life|2003
+The White Stripes|Seven Nation Army|2003
+Green Day|Boulevard of Broken Dreams|2004
+Usher|Yeah!|2004
+Maroon 5|This Love|2004
+Eminem|Mockingbird|2004
+Gorillaz|Feel Good Inc.|2005
+Mariah Carey|We Belong Together|2005
+Coldplay|Fix You|2005
+Shakira|Hips Don't Lie|2006
+Gnarls Barkley|Crazy|2006
+Justin Timberlake|SexyBack|2006
+Amy Winehouse|Rehab|2006
+Rihanna|Umbrella|2007
+Kanye West|Stronger|2007
+Lady Gaga|Just Dance|2008
+Lady Gaga|Poker Face|2008
+Coldplay|Viva la Vida|2008
+Katy Perry|I Kissed a Girl|2008
+Beyoncé|Single Ladies (Put a Ring on It)|2008
+Black Eyed Peas|I Gotta Feeling|2009
+Katy Perry|California Gurls|2010
+Shakira|Waka Waka (This Time for Africa)|2010
+Eminem|Love the Way You Lie|2010
+Bruno Mars|Just the Way You Are|2010
+Adele|Rolling in the Deep|2010
+LMFAO|Party Rock Anthem|2011
+Rihanna|We Found Love|2011
+Gotye|Somebody That I Used to Know|2011
+Carly Rae Jepsen|Call Me Maybe|2011
+PSY|Gangnam Style|2012
+fun.|We Are Young|2011
+Adele|Skyfall|2012
+Daft Punk|Get Lucky|2013
+Avicii|Wake Me Up|2013
+Lorde|Royals|2013
+Miley Cyrus|Wrecking Ball|2013
+Pharrell Williams|Happy|2013
+Taylor Swift|Shake It Off|2014
+Ed Sheeran|Thinking Out Loud|2014
+Sam Smith|Stay with Me|2014
+Meghan Trainor|All About That Bass|2014
+Mark Ronson|Uptown Funk|2014
+Adele|Hello|2015
+The Weeknd|Can't Feel My Face|2015
+Justin Bieber|Sorry|2015
+Wiz Khalifa|See You Again|2015
+Twenty One Pilots|Stressed Out|2015
+Justin Timberlake|Can't Stop the Feeling!|2016
+Drake|One Dance|2016
+Rihanna|Work|2016
+Ed Sheeran|Shape of You|2017
+Luis Fonsi|Despacito|2017
+Camila Cabello|Havana|2017
+Imagine Dragons|Believer|2017
+Post Malone|rockstar|2017
+Dua Lipa|New Rules|2017
+Drake|God's Plan|2018
+Ariana Grande|thank u, next|2018
+Lady Gaga|Shallow|2018
+Billie Eilish|bad guy|2019
+Lil Nas X|Old Town Road|2019
+Lewis Capaldi|Someone You Loved|2019
+Post Malone|Circles|2019
+Shawn Mendes|Señorita|2019
+Dua Lipa|Don't Start Now|2019
+The Weeknd|Blinding Lights|2019
+Dua Lipa|Levitating|2020
+Jason Derulo|Savage Love (Laxed – Siren Beat)|2020
+Glass Animals|Heat Waves|2020
+Olivia Rodrigo|drivers license|2021
+Adele|Easy On Me|2021
+The Kid LAROI|Stay|2021
+Harry Styles|As It Was|2022
+Taylor Swift|Anti-Hero|2022
+Lizzo|About Damn Time|2022
+Miley Cyrus|Flowers|2023
+Billie Eilish|What Was I Made For?|2023
+Sabrina Carpenter|Espresso|2024
+Billie Eilish|BIRDS OF A FEATHER|2024
+Lady Gaga|Die with a Smile|2024
+Chappell Roan|Good Luck, Babe!|2024
+Kendrick Lamar|Not Like Us|2024
+`;
+const SONGS = RAW.trim().split("\n").map(l=>{const [a,t,y]=l.split("|");return {a,t,y:+y}});
+
+/* ===== pomocné ===== */
+const $ = id => document.getElementById(id);
+const ls = {
+  get(k){try{return localStorage.getItem(k)}catch(e){return null}},
+  set(k,v){try{localStorage.setItem(k,v)}catch(e){}},
+  del(k){try{localStorage.removeItem(k)}catch(e){}}
+};
+const REDIRECT = location.origin + location.pathname;
+$("ruri").textContent = REDIRECT;
+$("cid").value = ls.get("sp_cid") || "";
+$("mode").value = ls.get("mode") || "spotify";
+const show = id => document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("on",p.id===id));
+
+/* ===== Spotify PKCE ===== */
+const SCOPES = "user-modify-playback-state user-read-playback-state";
+const b64 = buf => btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+const rnd = n => b64(crypto.getRandomValues(new Uint8Array(n)));
+async function spLogin(){
+  const cid = $("cid").value.trim();
+  if(!cid) throw new Error("Zadajte Spotify Client ID.");
+  ls.set("sp_cid", cid);
+  const ver = rnd(48), st = rnd(12);
+  const ch = b64(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(ver)));
+  ls.set("sp_ver", ver); ls.set("sp_state", st);
+  location.href = "https://accounts.spotify.com/authorize?" + new URLSearchParams({
+    client_id: cid, response_type:"code", redirect_uri: REDIRECT, scope: SCOPES,
+    code_challenge_method:"S256", code_challenge: ch, state: st
+  });
+}
+async function tokenReq(params){
+  const r = await fetch("https://accounts.spotify.com/api/token",{method:"POST",
+    headers:{"Content-Type":"application/x-www-form-urlencoded"},
+    body:new URLSearchParams({client_id: ls.get("sp_cid"), ...params})});
+  const j = await r.json();
+  if(!r.ok) throw new Error(j.error_description || "Prihlásenie zlyhalo.");
+  ls.set("sp_at", j.access_token);
+  ls.set("sp_exp", String(Date.now() + j.expires_in*1000 - 60000));
+  if(j.refresh_token) ls.set("sp_rt", j.refresh_token);
+}
+async function handleRedirect(){
+  const q = new URLSearchParams(location.search);
+  if(!q.has("code") && !q.has("error")) return;
+  history.replaceState({}, "", location.pathname);
+  if(q.get("error")) { $("msgSetup").textContent = "Spotify: " + q.get("error"); return; }
+  if(q.get("state") !== ls.get("sp_state")) { $("msgSetup").textContent = "Neplatný stav prihlásenia."; return; }
+  try{ await tokenReq({grant_type:"authorization_code", code:q.get("code"), redirect_uri:REDIRECT, code_verifier:ls.get("sp_ver")}); }
+  catch(e){ $("msgSetup").textContent = e.message; }
+}
+async function token(){
+  if(!ls.get("sp_at")) return null;
+  if(Date.now() > +ls.get("sp_exp")){
+    try{ await tokenReq({grant_type:"refresh_token", refresh_token: ls.get("sp_rt")}); }
+    catch(e){ ls.del("sp_at"); return null; }
+  }
+  return ls.get("sp_at");
+}
+async function sp(path, opt={}){
+  const t = await token(); if(!t) throw new Error("Nie ste prihlásený do Spotify.");
+  const r = await fetch("https://api.spotify.com/v1"+path, {...opt, headers:{Authorization:"Bearer "+t,"Content-Type":"application/json"}});
+  if(r.status===204 || r.status===202) return {};
+  let j = {}; try{ j = await r.json(); }catch(e){}
+  if(!r.ok) { const err = new Error(j.error?.message || ("Chyba "+r.status)); err.status=r.status; throw err; }
+  return j;
+}
+const spOnly = () => $("mode").value === "spotify";
+function refreshSetupUI(){
+  $("spCfg").style.display = spOnly() ? "" : "none";
+  const logged = !!ls.get("sp_at");
+  $("spStatus").textContent = logged ? "✓ Prihlásený do Spotify." : "Po stlačení „Spustiť hru“ vás Spotify požiada o prihlásenie.";
+  $("bLogout").style.display = (spOnly() && logged) ? "" : "none";
+}
+$("mode").onchange = () => { ls.set("mode",$("mode").value); refreshSetupUI(); };
+$("bLogout").onclick = () => { ["sp_at","sp_rt","sp_exp"].forEach(ls.del); refreshSetupUI(); };
+
+/* ===== fronta (náhodné poradie bez opakovania) ===== */
+let queue = [], cur = null, played = 0;
+function buildQueue(){
+  const [lo,hi] = $("era").value.split("-").map(Number);
+  queue = SONGS.filter(s=>s.y>=lo && s.y<=hi);
+  for(let i=queue.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[queue[i],queue[j]]=[queue[j],queue[i]]}
+}
+function nextSong(){ if(!queue.length) buildQueue(); return queue.pop(); }
+
+/* ===== vyhľadanie skladby ===== */
+const cache = {};
+const norm = s => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
+async function findSpotify(s){
+  const k = "s:"+s.a+s.t; if(cache[k]) return cache[k];
+  const q = `track:${s.t.replace(/[()"]/g," ")} artist:${s.a.split(" & ")[0].replace(/"/g,"")}`;
+  let j = await sp("/search?type=track&limit=5&q="+encodeURIComponent(q));
+  let items = j.tracks?.items || [];
+  if(!items.length){ j = await sp("/search?type=track&limit=5&q="+encodeURIComponent(s.t+" "+s.a)); items = j.tracks?.items || []; }
+  const first = norm(s.a.split(" ")[0]);
+  const hit = items.find(i=>i.artists.some(x=>norm(x.name).includes(first))) || items[0];
+  if(!hit) throw new Error("Skladba sa na Spotify nenašla – skúsim ďalšiu.");
+  return cache[k] = {uri:hit.uri, id:hit.id};
+}
+async function findPreview(s){
+  const k = "p:"+s.a+s.t; if(cache[k]) return cache[k];
+  const r = await fetch("https://itunes.apple.com/search?media=music&entity=song&limit=8&term="+encodeURIComponent(s.a.split(" & ")[0]+" "+s.t));
+  const j = await r.json();
+  const first = norm(s.a.split(" ")[0]);
+  const hit = j.results.find(i=>i.previewUrl && norm(i.artistName).includes(first)) || j.results.find(i=>i.previewUrl);
+  if(!hit) throw new Error("Ukážka sa nenašla – skúsim ďalšiu.");
+  return cache[k] = {url:hit.previewUrl};
+}
+
+/* ===== prehrávanie ===== */
+const audio = new Audio();
+const SILENT = "data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAESsAACJWAAACABAAZGF0YQAAAAA=";
+let isPlaying = false;
+function setPlaying(v){ isPlaying = v; $("disc").classList.toggle("spin", v); }
+async function playSpotify(s){
+  const f = await findSpotify(s);
+  const doPlay = id => sp("/me/player/play"+(id?"?device_id="+id:""), {method:"PUT", body:JSON.stringify({uris:[f.uri], position_ms:0})});
+  try{ await doPlay(); }
+  catch(e){
+    if(e.status===404 || /device/i.test(e.message)){
+      const d = (await sp("/me/player/devices")).devices || [];
+      const dev = d.find(x=>x.is_active) || d.find(x=>x.type==="Smartphone") || d[0];
+      if(!dev) throw new Error("Spotify nevidí žiadne zariadenie. Otvorte aplikáciu Spotify na telefóne, pustite čokoľvek na 1 s a skúste znova.");
+      await doPlay(dev.id);
+    } else if(e.status===403) throw new Error("Spotify odmietol prehrávanie (potrebný Premium účet).");
+    else throw e;
+  }
+  setPlaying(true);
+}
+async function playPreview(s){
+  const f = await findPreview(s);
+  audio.src = f.url; await audio.play(); setPlaying(true);
+}
+async function loadNext(){
+  $("bNext").disabled = true; $("bShow").disabled = true;
+  $("reveal").innerHTML = ""; $("msg").textContent = "";
+  $("bShow").style.display = ""; $("bNext").style.display = "none";
+  for(let tries=0; tries<4; tries++){
+    cur = nextSong();
+    try{
+      spOnly() ? await playSpotify(cur) : await playPreview(cur);
+      played++; $("counter").textContent = `Skladba č. ${played} · zostáva v balíčku: ${queue.length}`;
+      $("bShow").disabled = false; $("bNext").disabled = false; return;
+    }catch(e){
+      $("msg").textContent = e.message;
+      if(/zariadenie|Premium|prihlásený/.test(e.message)){ queue.push(cur); $("bNext").style.display=""; $("bNext").disabled=false; $("bShow").style.display="none"; return; }
+    }
+  }
+  $("bNext").style.display=""; $("bNext").disabled=false; $("bShow").style.display="none";
+}
+function reveal(){
+  $("reveal").innerHTML = `<div class="year">${cur.y}</div><div class="t"></div><div class="a"></div>`;
+  $("reveal").querySelector(".t").textContent = cur.t;
+  $("reveal").querySelector(".a").textContent = cur.a;
+  $("bShow").style.display = "none"; $("bNext").style.display = "";
+}
+
+/* ===== tlačidlá ===== */
+$("bStart").onclick = async () => {
+  $("msgSetup").textContent = "";
+  try{
+    audio.src = SILENT; audio.play().catch(()=>{});   // odomknutie audia na iOS
+    if(spOnly() && !ls.get("sp_at")){ await spLogin(); return; }
+    buildQueue(); played = 0; show("pGame"); loadNext();
+  }catch(e){ $("msgSetup").textContent = e.message; }
+};
+$("bShow").onclick = reveal;
+$("bNext").onclick = loadNext;
+$("bBack").onclick = () => { try{ spOnly()? sp("/me/player/pause",{method:"PUT"}).catch(()=>{}) : audio.pause(); }catch(e){} setPlaying(false); refreshSetupUI(); show("pSetup"); };
+$("bPause").onclick = async () => {
+  try{
+    if(spOnly()){ await sp(isPlaying?"/me/player/pause":"/me/player/play",{method:"PUT"}); }
+    else { isPlaying ? audio.pause() : await audio.play(); }
+    setPlaying(!isPlaying);
+  }catch(e){ $("msg").textContent = e.message; }
+};
+$("bReplay").onclick = async () => {
+  try{
+    if(spOnly()){ await sp("/me/player/seek?position_ms=0",{method:"PUT"}); await sp("/me/player/play",{method:"PUT"}); }
+    else { audio.currentTime = 0; await audio.play(); }
+    setPlaying(true);
+  }catch(e){ $("msg").textContent = e.message; }
+};
+audio.onended = () => setPlaying(false);
+
+(async()=>{ await handleRedirect(); refreshSetupUI(); if(ls.get("sp_at") && spOnly() && new URLSearchParams(location.search).size===0 && ls.get("sp_state")) { /* prihlásený – pripravené */ } })();
+</script>
+</body>
+</html>
