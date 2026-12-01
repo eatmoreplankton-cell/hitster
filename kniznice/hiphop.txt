@@ -1,0 +1,25 @@
+# Hip-hop a R&B 90. roky – súčasnosť.
+# Formát riadku: Interpret|Názov|Rok vydania. Riadky začínajúce # sa ignorujú.
+Coolio|Gangsta's Paradise|1995
+TLC|Waterfalls|1995
+2Pac|California Love|1995
+Fugees|Killing Me Softly with His Song|1996
+Eminem|The Real Slim Shady|2000
+Outkast|Ms. Jackson|2000
+Eminem|Lose Yourself|2002
+Beyoncé|Crazy in Love|2003
+50 Cent|In da Club|2003
+Usher|Yeah!|2004
+Eminem|Mockingbird|2004
+Mariah Carey|We Belong Together|2005
+Kanye West|Stronger|2007
+Beyoncé|Single Ladies (Put a Ring on It)|2008
+Black Eyed Peas|I Gotta Feeling|2009
+Eminem|Love the Way You Lie|2010
+Wiz Khalifa|See You Again|2015
+Drake|One Dance|2016
+Post Malone|rockstar|2017
+Drake|God's Plan|2018
+Lil Nas X|Old Town Road|2019
+Post Malone|Circles|2019
+Kendrick Lamar|Not Like Us|2024

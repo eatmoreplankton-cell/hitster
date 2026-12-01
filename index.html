@@ -56,6 +56,9 @@ a{color:var(--ac2)}
         <option value="2010-2100">2010 – súčasnosť</option>
       </select>
     </label>
+    <label>Knižnica skladieb
+      <select id="lib"></select>
+    </label>
     <label>Prehrávanie
       <select id="mode">
         <option value="spotify">Spotify (celá skladba, Premium)</option>
@@ -91,236 +94,42 @@ a{color:var(--ac2)}
 </main>
 
 <script>
-/* ===== Zoznam skladieb: interpret|názov|rok vydania =====
-   Všetko ide o veľké hity (desiatky miliónov videní na YouTube).
-   Chcete pridať ďalšie? Doplňte riadok v rovnakom tvare. */
-const RAW = `
-Judy Garland|Over the Rainbow|1939
-Vera Lynn|We'll Meet Again|1939
-Bing Crosby|White Christmas|1942
-Édith Piaf|La Vie en Rose|1947
-Nat King Cole|Unforgettable|1951
-Dean Martin|That's Amore|1953
-Bill Haley & His Comets|Rock Around the Clock|1954
-Johnny Cash|Folsom Prison Blues|1955
-Elvis Presley|Hound Dog|1956
-Doris Day|Que Sera, Sera|1956
-Jerry Lee Lewis|Great Balls of Fire|1957
-Chuck Berry|Johnny B. Goode|1958
-Ritchie Valens|La Bamba|1958
-Bobby Darin|Mack the Knife|1959
-Chubby Checker|The Twist|1960
-Roy Orbison|Only the Lonely|1960
-Édith Piaf|Non, je ne regrette rien|1960
-Elvis Presley|Can't Help Falling in Love|1961
-Ben E. King|Stand by Me|1961
-The Beatles|Love Me Do|1962
-The Beatles|She Loves You|1963
-The Beatles|Can't Buy Me Love|1964
-Roy Orbison|Oh, Pretty Woman|1964
-Frank Sinatra|Fly Me to the Moon|1964
-The Animals|The House of the Rising Sun|1964
-The Kinks|You Really Got Me|1964
-The Rolling Stones|(I Can't Get No) Satisfaction|1965
-Bob Dylan|Like a Rolling Stone|1965
-The Beach Boys|California Girls|1965
-The Beatles|Yesterday|1965
-The Beach Boys|Good Vibrations|1966
-Aretha Franklin|Respect|1967
-The Doors|Light My Fire|1967
-Louis Armstrong|What a Wonderful World|1967
-Jimi Hendrix|Purple Haze|1967
-The Beatles|Hey Jude|1968
-Otis Redding|(Sittin' On) The Dock of the Bay|1968
-Simon & Garfunkel|Mrs. Robinson|1968
-Frank Sinatra|My Way|1969
-The Beatles|Come Together|1969
-Creedence Clearwater Revival|Fortunate Son|1969
-Led Zeppelin|Whole Lotta Love|1969
-Elvis Presley|Suspicious Minds|1969
-Simon & Garfunkel|Bridge over Troubled Water|1970
-John Lennon|Imagine|1971
-Led Zeppelin|Stairway to Heaven|1971
-Bill Withers|Ain't No Sunshine|1971
-Deep Purple|Smoke on the Water|1972
-Bill Withers|Lean on Me|1972
-Elton John|Rocket Man|1972
-Pink Floyd|Money|1973
-Lou Reed|Walk on the Wild Side|1972
-Wings|Live and Let Die|1973
-ABBA|Waterloo|1974
-Bachman-Turner Overdrive|Takin' Care of Business|1973
-Queen|Bohemian Rhapsody|1975
-Pink Floyd|Wish You Were Here|1975
-ABBA|S.O.S.|1975
-Eagles|Hotel California|1976
-ABBA|Dancing Queen|1976
-Boney M.|Daddy Cool|1976
-Fleetwood Mac|Go Your Own Way|1977
-Bee Gees|Stayin' Alive|1977
-Boney M.|Rasputin|1978
-Chic|Le Freak|1978
-Gloria Gaynor|I Will Survive|1978
-Pink Floyd|Another Brick in the Wall|1979
-Michael Jackson|Don't Stop 'Til You Get Enough|1979
-AC/DC|Highway to Hell|1979
-Queen|Another One Bites the Dust|1980
-AC/DC|Back in Black|1980
-Michael Jackson|Rock with You|1979
-Queen & David Bowie|Under Pressure|1981
-Journey|Don't Stop Believin'|1981
-Soft Cell|Tainted Love|1981
-Toto|Africa|1982
-Survivor|Eye of the Tiger|1982
-Michael Jackson|Billie Jean|1983
-Eurythmics|Sweet Dreams (Are Made of This)|1983
-The Police|Every Breath You Take|1983
-Cyndi Lauper|Girls Just Want to Have Fun|1983
-Wham!|Last Christmas|1984
-Prince|When Doves Cry|1984
-Van Halen|Jump|1984
-Madonna|Like a Virgin|1984
-a-ha|Take On Me|1985
-Dire Straits|Money for Nothing|1985
-Tears for Fears|Everybody Wants to Rule the World|1985
-Whitney Houston|How Will I Know|1985
-Falco|Rock Me Amadeus|1985
-Europe|The Final Countdown|1986
-Bon Jovi|Livin' on a Prayer|1986
-Rick Astley|Never Gonna Give You Up|1987
-Guns N' Roses|Sweet Child o' Mine|1987
-U2|With or Without You|1987
-Whitney Houston|I Wanna Dance with Somebody|1987
-Michael Jackson|Bad|1987
-Bobby McFerrin|Don't Worry, Be Happy|1988
-Roxette|The Look|1988
-Madonna|Like a Prayer|1989
-Roxette|Listen to Your Heart|1988
-Guns N' Roses|Patience|1988
-Sinéad O'Connor|Nothing Compares 2 U|1990
-Depeche Mode|Enjoy the Silence|1990
-Nirvana|Smells Like Teen Spirit|1991
-Metallica|Enter Sandman|1991
-R.E.M.|Losing My Religion|1991
-Bryan Adams|(Everything I Do) I Do It for You|1991
-Whitney Houston|I Will Always Love You|1992
-Red Hot Chili Peppers|Under the Bridge|1992
-Guns N' Roses|November Rain|1992
-Radiohead|Creep|1992
-Haddaway|What Is Love|1993
-Mariah Carey|All I Want for Christmas Is You|1994
-Green Day|Basket Case|1994
-Oasis|Wonderwall|1995
-Coolio|Gangsta's Paradise|1995
-TLC|Waterfalls|1995
-Spice Girls|Wannabe|1996
-Fugees|Killing Me Softly with His Song|1996
-2Pac|California Love|1995
-Daft Punk|Around the World|1997
-The Verve|Bitter Sweet Symphony|1997
-Aqua|Barbie Girl|1997
-Céline Dion|My Heart Will Go On|1997
-Britney Spears|...Baby One More Time|1998
-Eiffel 65|Blue (Da Ba Dee)|1998
-Santana|Smooth|1999
-Ricky Martin|Livin' la Vida Loca|1999
-Lou Bega|Mambo No. 5|1999
-Backstreet Boys|I Want It That Way|1999
-Eminem|The Real Slim Shady|2000
-Coldplay|Yellow|2000
-Daft Punk|One More Time|2000
-Outkast|Ms. Jackson|2000
-Linkin Park|In the End|2001
-Shakira|Whenever, Wherever|2001
-Eminem|Lose Yourself|2002
-Avril Lavigne|Complicated|2002
-Beyoncé|Crazy in Love|2003
-50 Cent|In da Club|2003
-Evanescence|Bring Me to Life|2003
-The White Stripes|Seven Nation Army|2003
-Green Day|Boulevard of Broken Dreams|2004
-Usher|Yeah!|2004
-Maroon 5|This Love|2004
-Eminem|Mockingbird|2004
-Gorillaz|Feel Good Inc.|2005
-Mariah Carey|We Belong Together|2005
-Coldplay|Fix You|2005
-Shakira|Hips Don't Lie|2006
-Gnarls Barkley|Crazy|2006
-Justin Timberlake|SexyBack|2006
-Amy Winehouse|Rehab|2006
-Rihanna|Umbrella|2007
-Kanye West|Stronger|2007
-Lady Gaga|Just Dance|2008
-Lady Gaga|Poker Face|2008
-Coldplay|Viva la Vida|2008
-Katy Perry|I Kissed a Girl|2008
-Beyoncé|Single Ladies (Put a Ring on It)|2008
-Black Eyed Peas|I Gotta Feeling|2009
-Katy Perry|California Gurls|2010
-Shakira|Waka Waka (This Time for Africa)|2010
-Eminem|Love the Way You Lie|2010
-Bruno Mars|Just the Way You Are|2010
-Adele|Rolling in the Deep|2010
-LMFAO|Party Rock Anthem|2011
-Rihanna|We Found Love|2011
-Gotye|Somebody That I Used to Know|2011
-Carly Rae Jepsen|Call Me Maybe|2011
-PSY|Gangnam Style|2012
-fun.|We Are Young|2011
-Adele|Skyfall|2012
-Daft Punk|Get Lucky|2013
-Avicii|Wake Me Up|2013
-Lorde|Royals|2013
-Miley Cyrus|Wrecking Ball|2013
-Pharrell Williams|Happy|2013
-Taylor Swift|Shake It Off|2014
-Ed Sheeran|Thinking Out Loud|2014
-Sam Smith|Stay with Me|2014
-Meghan Trainor|All About That Bass|2014
-Mark Ronson|Uptown Funk|2014
-Adele|Hello|2015
-The Weeknd|Can't Feel My Face|2015
-Justin Bieber|Sorry|2015
-Wiz Khalifa|See You Again|2015
-Twenty One Pilots|Stressed Out|2015
-Justin Timberlake|Can't Stop the Feeling!|2016
-Drake|One Dance|2016
-Rihanna|Work|2016
-Ed Sheeran|Shape of You|2017
-Luis Fonsi|Despacito|2017
-Camila Cabello|Havana|2017
-Imagine Dragons|Believer|2017
-Post Malone|rockstar|2017
-Dua Lipa|New Rules|2017
-Drake|God's Plan|2018
-Ariana Grande|thank u, next|2018
-Lady Gaga|Shallow|2018
-Billie Eilish|bad guy|2019
-Lil Nas X|Old Town Road|2019
-Lewis Capaldi|Someone You Loved|2019
-Post Malone|Circles|2019
-Shawn Mendes|Señorita|2019
-Dua Lipa|Don't Start Now|2019
-The Weeknd|Blinding Lights|2019
-Dua Lipa|Levitating|2020
-Jason Derulo|Savage Love (Laxed – Siren Beat)|2020
-Glass Animals|Heat Waves|2020
-Olivia Rodrigo|drivers license|2021
-Adele|Easy On Me|2021
-The Kid LAROI|Stay|2021
-Harry Styles|As It Was|2022
-Taylor Swift|Anti-Hero|2022
-Lizzo|About Damn Time|2022
-Miley Cyrus|Flowers|2023
-Billie Eilish|What Was I Made For?|2023
-Sabrina Carpenter|Espresso|2024
-Billie Eilish|BIRDS OF A FEATHER|2024
-Lady Gaga|Die with a Smile|2024
-Chappell Roan|Good Luck, Babe!|2024
-Kendrick Lamar|Not Like Us|2024
-`;
-const SONGS = RAW.trim().split("\n").map(l=>{const [a,t,y]=l.split("|");return {a,t,y:+y}});
+/* ===== Knižnice skladieb sa načítavajú zo súborov v priečinku kniznice/ (pozri kniznice/index.json) ===== */
+let LIBS = [], SONGS = [];
+const libCache = {};
+function parseLib(txt){
+  return txt.split("\n").map(l=>l.trim()).filter(l=>l && !l.startsWith("#")).map(l=>{
+    const [a,t,y] = l.split("|"); return {a:a?.trim(), t:t?.trim(), y:+y};
+  }).filter(s=>s.a && s.t && s.y);
+}
+async function loadLib(file){
+  if(libCache[file]) return libCache[file];
+  const r = await fetch("kniznice/"+file+"?v="+Date.now());
+  if(!r.ok) throw new Error("Nepodarilo sa načítať "+file);
+  return libCache[file] = parseLib(await r.text());
+}
+async function initLibs(){
+  const sel = $("lib");
+  try{
+    const r = await fetch("kniznice/index.json?v="+Date.now());
+    if(!r.ok) throw 0;
+    LIBS = (await r.json()).kniznice;
+    sel.innerHTML = '<option value="*">Všetko (všetky knižnice)</option>' +
+      LIBS.map((l,i)=>`<option value="${i}">${l.nazov.replace(/</g,"&lt;")}</option>`).join("");
+    sel.value = ls.get("lib") || "*";
+    if(!sel.value) sel.value = "*";
+  }catch(e){
+    sel.innerHTML = '<option>Knižnice sa nepodarilo načítať</option>';
+    $("msgSetup").textContent = "Priečinok kniznice/ sa nenašiel. Hru treba spustiť z webovej adresy (nie priamo zo súboru) a priečinok nahrať spolu s index.html.";
+  }
+}
+async function currentSongs(){
+  const v = $("lib").value;
+  const files = v==="*" ? LIBS.map(l=>l.subor) : [LIBS[+v].subor];
+  const all = (await Promise.all(files.map(loadLib))).flat();
+  const seen = new Set();
+  return all.filter(s=>{const k=(s.a+"|"+s.t).toLowerCase(); if(seen.has(k)) return false; seen.add(k); return true;});
+}
 
 /* ===== pomocné ===== */
 const $ = id => document.getElementById(id);
@@ -398,12 +207,14 @@ $("bLogout").onclick = () => { ["sp_at","sp_rt","sp_exp"].forEach(ls.del); refre
 
 /* ===== fronta (náhodné poradie bez opakovania) ===== */
 let queue = [], cur = null, played = 0;
-function buildQueue(){
+async function buildQueue(){
   const [lo,hi] = $("era").value.split("-").map(Number);
+  SONGS = await currentSongs();
   queue = SONGS.filter(s=>s.y>=lo && s.y<=hi);
+  if(!queue.length) throw new Error("V tejto knižnici nie sú skladby pre zvolený rozsah rokov.");
   for(let i=queue.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[queue[i],queue[j]]=[queue[j],queue[i]]}
 }
-function nextSong(){ if(!queue.length) buildQueue(); return queue.pop(); }
+async function nextSong(){ if(!queue.length) await buildQueue(); return queue.pop(); }
 
 /* ===== vyhľadanie skladby ===== */
 const cache = {};
@@ -458,7 +269,7 @@ async function loadNext(){
   $("reveal").innerHTML = ""; $("msg").textContent = "";
   $("bShow").style.display = ""; $("bNext").style.display = "none";
   for(let tries=0; tries<4; tries++){
-    cur = nextSong();
+    cur = await nextSong();
     try{
       spOnly() ? await playSpotify(cur) : await playPreview(cur);
       played++; $("counter").textContent = `Skladba č. ${played} · zostáva v balíčku: ${queue.length}`;
@@ -483,7 +294,7 @@ $("bStart").onclick = async () => {
   try{
     audio.src = SILENT; audio.play().catch(()=>{});   // odomknutie audia na iOS
     if(spOnly() && !ls.get("sp_at")){ await spLogin(); return; }
-    buildQueue(); played = 0; show("pGame"); loadNext();
+    ls.set("lib",$("lib").value); await buildQueue(); played = 0; show("pGame"); loadNext();
   }catch(e){ $("msgSetup").textContent = e.message; }
 };
 $("bShow").onclick = reveal;
@@ -505,7 +316,7 @@ $("bReplay").onclick = async () => {
 };
 audio.onended = () => setPlaying(false);
 
-(async()=>{ await handleRedirect(); refreshSetupUI(); if(ls.get("sp_at") && spOnly() && new URLSearchParams(location.search).size===0 && ls.get("sp_state")) { /* prihlásený – pripravené */ } })();
+(async()=>{ await initLibs(); await handleRedirect(); refreshSetupUI(); if(ls.get("sp_at") && spOnly() && new URLSearchParams(location.search).size===0 && ls.get("sp_state")) { /* prihlásený – pripravené */ } })();
 </script>
 </body>
 </html>

@@ -1,0 +1,20 @@
+{
+  "kniznice": [
+    {
+      "nazov": "Klasika (1930–60-te)",
+      "subor": "klasika.txt"
+    },
+    {
+      "nazov": "Rock a gitary",
+      "subor": "rock.txt"
+    },
+    {
+      "nazov": "Pop, soul a dance",
+      "subor": "pop.txt"
+    },
+    {
+      "nazov": "Hip-hop a R&B",
+      "subor": "hiphop.txt"
+    }
+  ]
+}

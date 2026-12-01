@@ -1,0 +1,59 @@
+# Klasika 1930–1960-te roky: swing, jazz, crooneri, rock'n'roll.
+# Formát riadku: Interpret|Názov|Rok vydania. Riadky začínajúce # sa ignorujú.
+Judy Garland|Over the Rainbow|1939
+Vera Lynn|We'll Meet Again|1939
+Bing Crosby|White Christmas|1942
+Édith Piaf|La Vie en Rose|1947
+Nat King Cole|Unforgettable|1951
+Dean Martin|That's Amore|1953
+Bill Haley & His Comets|Rock Around the Clock|1954
+Johnny Cash|Folsom Prison Blues|1955
+Elvis Presley|Hound Dog|1956
+Doris Day|Que Sera, Sera|1956
+Jerry Lee Lewis|Great Balls of Fire|1957
+Chuck Berry|Johnny B. Goode|1958
+Ritchie Valens|La Bamba|1958
+Bobby Darin|Mack the Knife|1959
+Chubby Checker|The Twist|1960
+Roy Orbison|Only the Lonely|1960
+Édith Piaf|Non, je ne regrette rien|1960
+Elvis Presley|Can't Help Falling in Love|1961
+Ben E. King|Stand by Me|1961
+Frank Sinatra|Fly Me to the Moon|1964
+Louis Armstrong|What a Wonderful World|1967
+Frank Sinatra|My Way|1969
+Elvis Presley|Suspicious Minds|1969
+# --- Staršie skladby (1930–1950): stačí aspoň ~3 mil. videní na YouTube (odhad, nie je overené) ---
+Cab Calloway|Minnie the Moocher|1931
+Fred Astaire|Cheek to Cheek|1935
+Benny Goodman|Sing, Sing, Sing|1937
+Django Reinhardt|Minor Swing|1937
+Artie Shaw|Begin the Beguine|1938
+Glenn Miller|Moonlight Serenade|1939
+Glenn Miller|In the Mood|1939
+Billie Holiday|Strange Fruit|1939
+Lale Andersen|Lili Marleen|1939
+The Ink Spots|If I Didn't Care|1939
+Glenn Miller|Chattanooga Choo Choo|1941
+The Andrews Sisters|Boogie Woogie Bugle Boy|1941
+Duke Ellington|Take the "A" Train|1941
+Judy Garland|Have Yourself a Merry Little Christmas|1944
+Nat King Cole|The Christmas Song|1946
+Nat King Cole|Nature Boy|1948
+Gene Autry|Rudolph the Red-Nosed Reindeer|1949
+Hank Williams|I'm So Lonesome I Could Cry|1949
+Louis Armstrong|Dream a Little Dream of Me|1950
+Édith Piaf|Hymne à l'amour|1950
+Patti Page|Tennessee Waltz|1950
+# --- 1951–1961: aspoň 5 mil. videní ---
+Hank Williams|Hey, Good Lookin'|1951
+Little Richard|Tutti Frutti|1955
+Fats Domino|Blueberry Hill|1956
+Elvis Presley|Love Me Tender|1956
+Elvis Presley|Jailhouse Rock|1957
+Bobby Helms|Jingle Bell Rock|1957
+Brenda Lee|Rockin' Around the Christmas Tree|1958
+The Everly Brothers|All I Have to Do Is Dream|1958
+Peggy Lee|Fever|1958
+Frank Sinatra|Come Fly with Me|1958
+Ray Charles|Hit the Road Jack|1961

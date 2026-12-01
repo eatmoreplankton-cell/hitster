@@ -1,0 +1,72 @@
+# Rock a gitarové hity 60. roky – súčasnosť.
+# Formát riadku: Interpret|Názov|Rok vydania. Riadky začínajúce # sa ignorujú.
+The Beatles|Love Me Do|1962
+The Beatles|She Loves You|1963
+The Beatles|Can't Buy Me Love|1964
+Roy Orbison|Oh, Pretty Woman|1964
+The Animals|The House of the Rising Sun|1964
+The Kinks|You Really Got Me|1964
+The Rolling Stones|(I Can't Get No) Satisfaction|1965
+Bob Dylan|Like a Rolling Stone|1965
+The Beach Boys|California Girls|1965
+The Beatles|Yesterday|1965
+The Beach Boys|Good Vibrations|1966
+The Doors|Light My Fire|1967
+Jimi Hendrix|Purple Haze|1967
+The Beatles|Hey Jude|1968
+Simon & Garfunkel|Mrs. Robinson|1968
+The Beatles|Come Together|1969
+Creedence Clearwater Revival|Fortunate Son|1969
+Led Zeppelin|Whole Lotta Love|1969
+Simon & Garfunkel|Bridge over Troubled Water|1970
+John Lennon|Imagine|1971
+Led Zeppelin|Stairway to Heaven|1971
+Deep Purple|Smoke on the Water|1972
+Elton John|Rocket Man|1972
+Lou Reed|Walk on the Wild Side|1972
+Pink Floyd|Money|1973
+Wings|Live and Let Die|1973
+Bachman-Turner Overdrive|Takin' Care of Business|1973
+Queen|Bohemian Rhapsody|1975
+Pink Floyd|Wish You Were Here|1975
+Eagles|Hotel California|1976
+Fleetwood Mac|Go Your Own Way|1977
+Pink Floyd|Another Brick in the Wall|1979
+AC/DC|Highway to Hell|1979
+Queen|Another One Bites the Dust|1980
+AC/DC|Back in Black|1980
+Queen & David Bowie|Under Pressure|1981
+Journey|Don't Stop Believin'|1981
+Toto|Africa|1982
+Survivor|Eye of the Tiger|1982
+The Police|Every Breath You Take|1983
+Van Halen|Jump|1984
+Dire Straits|Money for Nothing|1985
+Tears for Fears|Everybody Wants to Rule the World|1985
+Europe|The Final Countdown|1986
+Bon Jovi|Livin' on a Prayer|1986
+Guns N' Roses|Sweet Child o' Mine|1987
+U2|With or Without You|1987
+Guns N' Roses|Patience|1988
+Nirvana|Smells Like Teen Spirit|1991
+Metallica|Enter Sandman|1991
+R.E.M.|Losing My Religion|1991
+Bryan Adams|(Everything I Do) I Do It for You|1991
+Red Hot Chili Peppers|Under the Bridge|1992
+Guns N' Roses|November Rain|1992
+Radiohead|Creep|1992
+Green Day|Basket Case|1994
+Oasis|Wonderwall|1995
+The Verve|Bitter Sweet Symphony|1997
+Coldplay|Yellow|2000
+Linkin Park|In the End|2001
+Evanescence|Bring Me to Life|2003
+The White Stripes|Seven Nation Army|2003
+Green Day|Boulevard of Broken Dreams|2004
+Gorillaz|Feel Good Inc.|2005
+Coldplay|Fix You|2005
+Coldplay|Viva la Vida|2008
+fun.|We Are Young|2011
+Twenty One Pilots|Stressed Out|2015
+Imagine Dragons|Believer|2017
+Glass Animals|Heat Waves|2020

@@ -1,0 +1,110 @@
+# Pop, soul, disco a dance 60. roky – súčasnosť.
+# Formát riadku: Interpret|Názov|Rok vydania. Riadky začínajúce # sa ignorujú.
+Aretha Franklin|Respect|1967
+Otis Redding|(Sittin' On) The Dock of the Bay|1968
+Bill Withers|Ain't No Sunshine|1971
+Bill Withers|Lean on Me|1972
+ABBA|Waterloo|1974
+ABBA|S.O.S.|1975
+ABBA|Dancing Queen|1976
+Boney M.|Daddy Cool|1976
+Bee Gees|Stayin' Alive|1977
+Boney M.|Rasputin|1978
+Chic|Le Freak|1978
+Gloria Gaynor|I Will Survive|1978
+Michael Jackson|Don't Stop 'Til You Get Enough|1979
+Michael Jackson|Rock with You|1979
+Soft Cell|Tainted Love|1981
+Michael Jackson|Billie Jean|1983
+Eurythmics|Sweet Dreams (Are Made of This)|1983
+Cyndi Lauper|Girls Just Want to Have Fun|1983
+Wham!|Last Christmas|1984
+Prince|When Doves Cry|1984
+Madonna|Like a Virgin|1984
+a-ha|Take On Me|1985
+Whitney Houston|How Will I Know|1985
+Falco|Rock Me Amadeus|1985
+Rick Astley|Never Gonna Give You Up|1987
+Whitney Houston|I Wanna Dance with Somebody|1987
+Michael Jackson|Bad|1987
+Bobby McFerrin|Don't Worry, Be Happy|1988
+Roxette|The Look|1988
+Roxette|Listen to Your Heart|1988
+Madonna|Like a Prayer|1989
+Sinéad O'Connor|Nothing Compares 2 U|1990
+Depeche Mode|Enjoy the Silence|1990
+Whitney Houston|I Will Always Love You|1992
+Haddaway|What Is Love|1993
+Mariah Carey|All I Want for Christmas Is You|1994
+Spice Girls|Wannabe|1996
+Daft Punk|Around the World|1997
+Aqua|Barbie Girl|1997
+Céline Dion|My Heart Will Go On|1997
+Britney Spears|...Baby One More Time|1998
+Eiffel 65|Blue (Da Ba Dee)|1998
+Santana|Smooth|1999
+Ricky Martin|Livin' la Vida Loca|1999
+Lou Bega|Mambo No. 5|1999
+Backstreet Boys|I Want It That Way|1999
+Daft Punk|One More Time|2000
+Shakira|Whenever, Wherever|2001
+Avril Lavigne|Complicated|2002
+Maroon 5|This Love|2004
+Shakira|Hips Don't Lie|2006
+Gnarls Barkley|Crazy|2006
+Justin Timberlake|SexyBack|2006
+Amy Winehouse|Rehab|2006
+Rihanna|Umbrella|2007
+Lady Gaga|Just Dance|2008
+Lady Gaga|Poker Face|2008
+Katy Perry|I Kissed a Girl|2008
+Katy Perry|California Gurls|2010
+Shakira|Waka Waka (This Time for Africa)|2010
+Bruno Mars|Just the Way You Are|2010
+Adele|Rolling in the Deep|2010
+LMFAO|Party Rock Anthem|2011
+Rihanna|We Found Love|2011
+Gotye|Somebody That I Used to Know|2011
+Carly Rae Jepsen|Call Me Maybe|2011
+PSY|Gangnam Style|2012
+Adele|Skyfall|2012
+Daft Punk|Get Lucky|2013
+Avicii|Wake Me Up|2013
+Lorde|Royals|2013
+Miley Cyrus|Wrecking Ball|2013
+Pharrell Williams|Happy|2013
+Taylor Swift|Shake It Off|2014
+Ed Sheeran|Thinking Out Loud|2014
+Sam Smith|Stay with Me|2014
+Meghan Trainor|All About That Bass|2014
+Mark Ronson|Uptown Funk|2014
+Adele|Hello|2015
+The Weeknd|Can't Feel My Face|2015
+Justin Bieber|Sorry|2015
+Justin Timberlake|Can't Stop the Feeling!|2016
+Rihanna|Work|2016
+Ed Sheeran|Shape of You|2017
+Luis Fonsi|Despacito|2017
+Camila Cabello|Havana|2017
+Dua Lipa|New Rules|2017
+Ariana Grande|thank u, next|2018
+Lady Gaga|Shallow|2018
+Billie Eilish|bad guy|2019
+Lewis Capaldi|Someone You Loved|2019
+Shawn Mendes|Señorita|2019
+Dua Lipa|Don't Start Now|2019
+The Weeknd|Blinding Lights|2019
+Dua Lipa|Levitating|2020
+Jason Derulo|Savage Love (Laxed – Siren Beat)|2020
+Olivia Rodrigo|drivers license|2021
+Adele|Easy On Me|2021
+The Kid LAROI|Stay|2021
+Harry Styles|As It Was|2022
+Taylor Swift|Anti-Hero|2022
+Lizzo|About Damn Time|2022
+Miley Cyrus|Flowers|2023
+Billie Eilish|What Was I Made For?|2023
+Sabrina Carpenter|Espresso|2024
+Billie Eilish|BIRDS OF A FEATHER|2024
+Lady Gaga|Die with a Smile|2024
+Chappell Roan|Good Luck, Babe!|2024
