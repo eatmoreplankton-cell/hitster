@@ -50,7 +50,7 @@ a{color:var(--ac2)}
   <section class="panel on" id="pSetup">
     <label>Rozsah rokov
       <select id="era">
-        <option value="1930-2100">1930 – súčasnosť</option>
+        <option value="0-2100">Všetky roky</option>
         <option value="1930-1969">1930 – 1969</option>
         <option value="1970-1989">1970 – 1989</option>
         <option value="1990-2009">1990 – 2009</option>
@@ -100,7 +100,7 @@ let LIBS = [], SONGS = [];
 const libCache = {};
 function parseLib(txt){
   return txt.split("\n").map(l=>l.trim()).filter(l=>l && !l.startsWith("#")).map(l=>{
-    const [a,t,y,c] = l.split("|"); return {a:a?.trim(), t:t?.trim(), y:+y, c:c?.trim()||""};
+    const [a,t,y,c,q] = l.split("|"); return {a:a?.trim(), t:t?.trim(), y:+y, c:c?.trim()||"", q:q?.trim()||""};
   }).filter(s=>s.a && s.t && s.y);
 }
 async function loadLib(file){
@@ -223,11 +223,11 @@ const norm = s => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
 const keyWord = n => norm(n).split(" ").filter(w=>w!=="the" && w)[0] || norm(n);
 async function findSpotify(s){
   const sa = s.c || s.a;
-  const k = "s:"+sa+s.t; if(cache[k]) return cache[k];
-  const q = `track:${s.t.replace(/[()"]/g," ")} artist:${sa.split(" & ")[0].replace(/"/g,"")}`;
+  const k = "s:"+sa+(s.q||s.t); if(cache[k]) return cache[k];
+  const q = `track:${(s.q||s.t).replace(/[()"]/g," ")} artist:${sa.split(" & ")[0].replace(/"/g,"")}`;
   let j = await sp("/search?type=track&limit=5&q="+encodeURIComponent(q));
   let items = j.tracks?.items || [];
-  if(!items.length){ j = await sp("/search?type=track&limit=5&q="+encodeURIComponent(s.t+" "+sa)); items = j.tracks?.items || []; }
+  if(!items.length){ j = await sp("/search?type=track&limit=5&q="+encodeURIComponent((s.q||s.t)+" "+sa)); items = j.tracks?.items || []; }
   const first = keyWord(sa);
   const hit = items.find(i=>i.artists.some(x=>norm(x.name).includes(first))) || items[0];
   if(!hit) throw new Error("Skladba sa na Spotify nenašla – skúsim ďalšiu.");
@@ -235,8 +235,8 @@ async function findSpotify(s){
 }
 async function findPreview(s){
   const sa = s.c || s.a;
-  const k = "p:"+sa+s.t; if(cache[k]) return cache[k];
-  const r = await fetch("https://itunes.apple.com/search?media=music&entity=song&limit=8&term="+encodeURIComponent(sa.split(" & ")[0]+" "+s.t));
+  const k = "p:"+sa+(s.q||s.t); if(cache[k]) return cache[k];
+  const r = await fetch("https://itunes.apple.com/search?media=music&entity=song&limit=8&term="+encodeURIComponent(sa.split(" & ")[0]+" "+(s.q||s.t)));
   const j = await r.json();
   const first = keyWord(sa);
   const hit = j.results.find(i=>i.previewUrl && norm(i.artistName).includes(first)) || j.results.find(i=>i.previewUrl);
