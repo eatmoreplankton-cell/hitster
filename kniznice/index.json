@@ -15,6 +15,11 @@
     {
       "nazov": "Hip-hop a R&B",
       "subor": "hiphop.txt"
+    },
+    {
+      "nazov": "Indie coververzie",
+      "subor": "covery.txt",
+      "vsetko": false
     }
   ]
 }
