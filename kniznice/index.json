@@ -20,6 +20,11 @@
       "nazov": "Indie coververzie",
       "subor": "covery.txt",
       "vsetko": false
+    },
+    {
+      "nazov": "Indické coververzie (aj vianočné)",
+      "subor": "indicke-covery.txt",
+      "vsetko": false
     }
   ]
 }

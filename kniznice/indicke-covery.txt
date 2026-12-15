@@ -1,0 +1,21 @@
+# Indické coververzie známych skladieb vrátane vianočných.
+# Formát: Pôvodný interpret|Názov|Rok originálu|Interpret coveru|Názov na Spotify (nepovinné, ak sa líši)
+# Počas hry znie indický cover; po odhalení sa ukáže názov, pôvodný interpret a rok originálu.
+# POZOR: tieto nahrávky som nemohol overiť priamo na Spotify. Ak ju hra nenájde, skladbu preskočí.
+Ed Sheeran|Shape of You|2017|Vinod Krishnan & Aditya Rao|Shape of You (Indian Mix)
+ABBA|Mamma Mia|1975|Mahesh Raghvan & Nandini Shankar
+Sia|Cheap Thrills|2016|Shobhit Banwait
+The Chainsmokers|Closer|2016|Vidya Vox
+Luis Fonsi|Despacito|2017|Pav Dharia|Despacito Hindi Remix
+John Lennon|Imagine|1971|Ankur Tewari|Farz Karo
+Coldplay|Fix You|2005|The Indian Jam Project
+Queen|Bohemian Rhapsody|1975|Nemophilis
+# --- Vianočné skladby (tradičné koledy majú rok vzniku pred 1930, preto zvoľte rozsah „Všetky roky“) ---
+James Lord Pierpont|Jingle Bells|1857|Mahesh Raghvan
+James Lord Pierpont|Jingle Bells|1857|Vindaloo Singh
+Wham!|Last Christmas|1984|Vindaloo Singh
+Wham!|Last Christmas|1984|Priyanka Chopra
+José Feliciano|Feliz Navidad|1970|Vindaloo Singh
+Leroy Anderson|Sleigh Ride|1948|Vindaloo Singh
+Franz Xaver Gruber|Silent Night|1818|Yush
+Franz Xaver Gruber|Silent Night|1818|Delhi Christian Choir|Nishabd Raat
