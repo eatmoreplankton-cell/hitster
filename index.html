@@ -33,6 +33,7 @@ code{background:#120b24;padding:2px 6px;border-radius:6px;word-break:break-all;c
 .reveal .year{font-size:3.6rem;font-weight:900;color:var(--ac2);line-height:1}
 .reveal .t{font-size:1.35rem;font-weight:700;margin-top:6px}
 .reveal .a{color:var(--mut);margin-top:2px}
+.reveal .c{color:var(--ac);margin-top:4px;font-size:.95rem}
 .msg{min-height:1.3em;text-align:center;color:#ff9db8;font-size:.9rem}
 .row{display:flex;gap:10px;width:100%}
 .counter{color:var(--mut);font-size:.8rem;text-align:center;margin:6px 0 12px}
@@ -99,7 +100,7 @@ let LIBS = [], SONGS = [];
 const libCache = {};
 function parseLib(txt){
   return txt.split("\n").map(l=>l.trim()).filter(l=>l && !l.startsWith("#")).map(l=>{
-    const [a,t,y] = l.split("|"); return {a:a?.trim(), t:t?.trim(), y:+y};
+    const [a,t,y,c] = l.split("|"); return {a:a?.trim(), t:t?.trim(), y:+y, c:c?.trim()||""};
   }).filter(s=>s.a && s.t && s.y);
 }
 async function loadLib(file){
@@ -125,10 +126,10 @@ async function initLibs(){
 }
 async function currentSongs(){
   const v = $("lib").value;
-  const files = v==="*" ? LIBS.map(l=>l.subor) : [LIBS[+v].subor];
+  const files = v==="*" ? LIBS.filter(l=>l.vsetko!==false).map(l=>l.subor) : [LIBS[+v].subor];
   const all = (await Promise.all(files.map(loadLib))).flat();
   const seen = new Set();
-  return all.filter(s=>{const k=(s.a+"|"+s.t).toLowerCase(); if(seen.has(k)) return false; seen.add(k); return true;});
+  return all.filter(s=>{const k=(s.a+"|"+s.t+"|"+s.c).toLowerCase(); if(seen.has(k)) return false; seen.add(k); return true;});
 }
 
 /* ===== pomocné ===== */
@@ -219,22 +220,25 @@ async function nextSong(){ if(!queue.length) await buildQueue(); return queue.po
 /* ===== vyhľadanie skladby ===== */
 const cache = {};
 const norm = s => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
+const keyWord = n => norm(n).split(" ").filter(w=>w!=="the" && w)[0] || norm(n);
 async function findSpotify(s){
-  const k = "s:"+s.a+s.t; if(cache[k]) return cache[k];
-  const q = `track:${s.t.replace(/[()"]/g," ")} artist:${s.a.split(" & ")[0].replace(/"/g,"")}`;
+  const sa = s.c || s.a;
+  const k = "s:"+sa+s.t; if(cache[k]) return cache[k];
+  const q = `track:${s.t.replace(/[()"]/g," ")} artist:${sa.split(" & ")[0].replace(/"/g,"")}`;
   let j = await sp("/search?type=track&limit=5&q="+encodeURIComponent(q));
   let items = j.tracks?.items || [];
-  if(!items.length){ j = await sp("/search?type=track&limit=5&q="+encodeURIComponent(s.t+" "+s.a)); items = j.tracks?.items || []; }
-  const first = norm(s.a.split(" ")[0]);
+  if(!items.length){ j = await sp("/search?type=track&limit=5&q="+encodeURIComponent(s.t+" "+sa)); items = j.tracks?.items || []; }
+  const first = keyWord(sa);
   const hit = items.find(i=>i.artists.some(x=>norm(x.name).includes(first))) || items[0];
   if(!hit) throw new Error("Skladba sa na Spotify nenašla – skúsim ďalšiu.");
   return cache[k] = {uri:hit.uri, id:hit.id};
 }
 async function findPreview(s){
-  const k = "p:"+s.a+s.t; if(cache[k]) return cache[k];
-  const r = await fetch("https://itunes.apple.com/search?media=music&entity=song&limit=8&term="+encodeURIComponent(s.a.split(" & ")[0]+" "+s.t));
+  const sa = s.c || s.a;
+  const k = "p:"+sa+s.t; if(cache[k]) return cache[k];
+  const r = await fetch("https://itunes.apple.com/search?media=music&entity=song&limit=8&term="+encodeURIComponent(sa.split(" & ")[0]+" "+s.t));
   const j = await r.json();
-  const first = norm(s.a.split(" ")[0]);
+  const first = keyWord(sa);
   const hit = j.results.find(i=>i.previewUrl && norm(i.artistName).includes(first)) || j.results.find(i=>i.previewUrl);
   if(!hit) throw new Error("Ukážka sa nenašla – skúsim ďalšiu.");
   return cache[k] = {url:hit.previewUrl};
@@ -282,9 +286,10 @@ async function loadNext(){
   $("bNext").style.display=""; $("bNext").disabled=false; $("bShow").style.display="none";
 }
 function reveal(){
-  $("reveal").innerHTML = `<div class="year">${cur.y}</div><div class="t"></div><div class="a"></div>`;
+  $("reveal").innerHTML = `<div class="year">${cur.y}</div><div class="t"></div><div class="a"></div><div class="c"></div>`;
   $("reveal").querySelector(".t").textContent = cur.t;
-  $("reveal").querySelector(".a").textContent = cur.a;
+  $("reveal").querySelector(".a").textContent = (cur.c ? "Originál: " : "") + cur.a;
+  $("reveal").querySelector(".c").textContent = cur.c ? "Cover: " + cur.c : "";
   $("bShow").style.display = "none"; $("bNext").style.display = "";
 }
 
